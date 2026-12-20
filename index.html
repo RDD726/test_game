@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="雪原で薪・焼き肉・あったかスープを作って売る、片手操作の3Dアーケード経営ゲーム！" />
+  <meta property="og:title" content="雪原スープ屋さん - 3D雪原経営ゲーム" />
+  <meta property="og:description" content="ブラウザですぐ遊べる！集めて・加工して・売って・自動化する雪原3Dアーケード・アイドルゲーム" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <title>雪原スープ屋さん - Snow Arcade Idle</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 上部HUD（レベル・所持金・積載量・音量） -->
+    <div id="hud-top">
+      <div id="level-pill">
+        <div class="level-row">
+          <span class="level-star">⭐</span>
+          <span id="level-text">Lv.1</span>
+        </div>
+        <div class="xp-bar-bg">
+          <div id="xp-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="money-pill">
+        <span class="money-icon">💵</span>
+        <span id="money-text">$0</span>
+      </div>
+
+      <div id="bag-pill">
+        <span class="bag-icon">🎒</span>
+        <span id="bag-text">0/8</span>
+      </div>
+
+      <button id="mute-btn" type="button" aria-label="Sound">🔊</button>
+    </div>
+
+    <!-- 客の頭上の吹き出しなどを投影するレイヤー -->
+    <div id="world-ui-layer"></div>
+
+    <!-- 解放お祝いバナー -->
+    <div id="unlock-banner" class="hidden">
+      <span class="banner-icon">🍲✨</span>
+    </div>
+
+    <!-- ローグライク3択レベルアップ画面 -->
+    <div id="levelup-modal" class="hidden">
+      <div class="levelup-panel">
+        <div class="levelup-title" id="levelup-title">⭐ Lv.2 UP!</div>
+        <div class="skill-cards" id="skill-cards"></div>
+      </div>
+    </div>
+
+    <!-- フローティングジョイスティック -->
+    <div id="joystick-base" class="hidden">
+      <div id="joystick-knob"></div>
+    </div>
+
+    <!-- 初回操作ヒント（ドラッグで動くアイコンのみ・触ると消える） -->
+    <div id="drag-hint">
+      <div class="hint-circle">
+        <div class="hint-hand">👆</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
