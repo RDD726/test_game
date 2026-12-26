@@ -2,80 +2,93 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="雪原で薪・焼き肉・あったかスープを作って売る、片手操作の3Dアーケード経営ゲーム！" />
-  <meta property="og:title" content="雪原スープ屋さん - 3D雪原経営ゲーム" />
-  <meta property="og:description" content="ブラウザですぐ遊べる！集めて・加工して・売って・自動化する雪原3Dアーケード・アイドルゲーム" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
-  <title>雪原スープ屋さん - Snow Arcade Idle</title>
-  <link rel="stylesheet" href="style.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ゲーム一覧 - test_game</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: linear-gradient(180deg, #fff5e4 0%, #f1dec2 100%);
+      color: #2b1d17;
+      display: flex;
+      justify-content: center;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px));
     }
-  </script>
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+    h1 {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .sub {
+      text-align: center;
+      font-size: 13px;
+      color: #6b523d;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      background: #fffdf7;
+      border: 3px solid #2b1d17;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 5px 0 #2b1d17;
+      transition: transform 0.08s ease;
+    }
+    .card:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #2b1d17;
+    }
+    .icon {
+      font-size: 40px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    .title {
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .desc {
+      font-size: 12px;
+      color: #6b523d;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
-  <div id="game-container">
-    <canvas id="game-canvas"></canvas>
-
-    <!-- 上部HUD（レベル・所持金・積載量・音量） -->
-    <div id="hud-top">
-      <div id="level-pill">
-        <div class="level-row">
-          <span class="level-star">⭐</span>
-          <span id="level-text">Lv.1</span>
+  <main class="wrap">
+    <h1>🎮 ミニゲーム一覧</h1>
+    <p class="sub">あそびたいゲームをタップしてください</p>
+    <div class="grid">
+      <a class="card" href="./sushi-puzzle/">
+        <div class="icon">🍣</div>
+        <div>
+          <div class="title">回転寿司パズル</div>
+          <div class="desc">2Dドット絵の片手タップ回転寿司パズル！全5ステージ＆お助けアイテム付き。</div>
         </div>
-        <div class="xp-bar-bg">
-          <div id="xp-bar-fill"></div>
+      </a>
+      <a class="card" href="./snow-soup-shop/">
+        <div class="icon">🍲</div>
+        <div>
+          <div class="title">雪原スープ屋さん</div>
+          <div class="desc">雪原で薪・焼き肉・あったかスープを作って売る3Dアーケード経営ゲーム！</div>
         </div>
-      </div>
-
-      <div id="money-pill">
-        <span class="money-icon">💵</span>
-        <span id="money-text">$0</span>
-      </div>
-
-      <div id="bag-pill">
-        <span class="bag-icon">🎒</span>
-        <span id="bag-text">0/8</span>
-      </div>
-
-      <button id="mute-btn" type="button" aria-label="Sound">🔊</button>
+      </a>
     </div>
-
-    <!-- 客の頭上の吹き出しなどを投影するレイヤー -->
-    <div id="world-ui-layer"></div>
-
-    <!-- 解放お祝いバナー -->
-    <div id="unlock-banner" class="hidden">
-      <span class="banner-icon">🍲✨</span>
-    </div>
-
-    <!-- ローグライク3択レベルアップ画面 -->
-    <div id="levelup-modal" class="hidden">
-      <div class="levelup-panel">
-        <div class="levelup-title" id="levelup-title">⭐ Lv.2 UP!</div>
-        <div class="skill-cards" id="skill-cards"></div>
-      </div>
-    </div>
-
-    <!-- フローティングジョイスティック -->
-    <div id="joystick-base" class="hidden">
-      <div id="joystick-knob"></div>
-    </div>
-
-    <!-- 初回操作ヒント（ドラッグで動くアイコンのみ・触ると消える） -->
-    <div id="drag-hint">
-      <div class="hint-circle">
-        <div class="hint-hand">👆</div>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="src/main.js"></script>
+  </main>
 </body>
 </html>
