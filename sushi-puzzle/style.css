@@ -1,0 +1,349 @@
+/* ドット絵ゲーム風スタイル ＋ スマホノッチ（セーフエリア）完全対応 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #3a261c;
+  background-image:
+    radial-gradient(#4e3427 2px, transparent 2px);
+  background-size: 16px 16px;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", monospace, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* スマホ縦画面フレーム */
+#app {
+  width: 100%;
+  max-width: 450px;
+  height: 100%;
+  background: #f8ecd5;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px #2b1d17, 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 480px) and (min-height: 760px) {
+  #app {
+    height: min(95vh, 880px);
+    border: 4px solid #2b1d17;
+  }
+}
+
+/* 最上部UIバー（iPhoneノッチ等のセーフエリア対応） */
+#top-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+  background: #e67e22;
+  border-bottom: 4px solid #2b1d17;
+  box-shadow: inset 0 4px 0 #f39c12, inset 0 -4px 0 #b85d10;
+  color: #fff;
+  z-index: 10;
+}
+
+.goal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fffdf7;
+  color: #2b1d17;
+  padding: 5px 11px;
+  border: 3px solid #2b1d17;
+  box-shadow: 0 3px 0 #8a430a;
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.goal-check {
+  color: #27ae60;
+  font-size: 18px;
+}
+
+.goal-sep {
+  color: #9e8268;
+  font-size: 14px;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffd23f;
+  color: #2b1d17;
+  border: 3px solid #2b1d17;
+  box-shadow: 0 3px 0 #8a430a;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.stage-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8a430a;
+}
+
+.stage-caret {
+  font-size: 10px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #2b1d17;
+  background: #fffdf7;
+  color: #2b1d17;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #8a430a;
+}
+
+.icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8a430a;
+}
+
+/* ゲームキャンバス領域 */
+#game-stage {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 最下部お助けアイテムバー（iPhoneホームバー等のセーフエリア対応） */
+#item-bar {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: #d9b68c;
+  border-top: 4px solid #2b1d17;
+  box-shadow: inset 0 3px 0 #ebd1ae;
+  z-index: 10;
+}
+
+.item-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  background: #fffdf7;
+  color: #2b1d17;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.item-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.item-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.item-name {
+  white-space: nowrap;
+}
+
+.item-count {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  background: #e63946;
+  color: #fff;
+  border: 2px solid #2b1d17;
+  font-size: 12px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 共通ドット風ボックス＆ボタン */
+.pixel-box {
+  background: #fffdf7;
+  border: 4px solid #2b1d17;
+  box-shadow: inset 0 4px 0 #f6ead4, 0 8px 0 rgba(43, 29, 23, 0.35);
+}
+
+.pixel-btn {
+  border: 3px solid #2b1d17;
+  box-shadow: 0 4px 0 #2b1d17;
+  font-weight: 900;
+  transition: transform 0.06s ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2b1d17;
+}
+
+.btn-green {
+  width: 100%;
+  padding: 12px 16px;
+  background: #2ecc71;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-cream {
+  width: 100%;
+  padding: 10px 16px;
+  background: #f4e2c2;
+  color: #2b1d17;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* モーダル */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 20, 14, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 30;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 22px 18px 18px;
+  text-align: center;
+}
+
+.modal-emoji {
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: #2b1d17;
+  margin-bottom: 8px;
+}
+
+.modal-message {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5c4332;
+  margin-bottom: 18px;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ステージ選択リスト */
+.stage-modal-card {
+  max-height: 85%;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 14px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.stage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fdf4e3;
+  border: 3px solid #2b1d17;
+  cursor: pointer;
+}
+
+.stage-row.active {
+  background: #ffe8a3;
+}
+
+.stage-row-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #2b1d17;
+}
+
+.stage-row-sub {
+  font-size: 11px;
+  color: #6e523d;
+  margin-top: 2px;
+}
+
+.stage-badge-clear {
+  flex: 0 0 auto;
+  background: #27ae60;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 7px;
+  border: 2px solid #2b1d17;
+}

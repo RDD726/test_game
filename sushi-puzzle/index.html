@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>回転寿司パズル - ドット絵エディション</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 最上部UI：クリア目標 / ステージ切替 / サウンド / リスタート -->
+    <header id="top-bar">
+      <div class="goal-badge" aria-label="クリア目標">
+        <span class="goal-check">✓</span>
+        <span id="goal-current">0</span>
+        <span class="goal-sep">/</span>
+        <span id="goal-target">10</span>
+      </div>
+
+      <button id="btn-stage-select" class="stage-pill" type="button" title="ステージを選ぶ">
+        <span id="stage-label">STAGE 1</span>
+        <span class="stage-caret">▼</span>
+      </button>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="効果音 ON/OFF">🔊</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="やり直す">↻</button>
+      </div>
+    </header>
+
+    <!-- メインゲームキャンバス -->
+    <main id="game-stage">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- ステージクリア / ゲームオーバー モーダル -->
+      <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card pixel-box">
+          <div id="modal-emoji" class="modal-emoji">🍣</div>
+          <h2 id="modal-title" class="modal-title">ステージクリア！</h2>
+          <p id="modal-message" class="modal-message">たくさんのお客さんを笑顔にしました！</p>
+          <div class="modal-buttons">
+            <button id="btn-modal-primary" class="pixel-btn btn-green" type="button">次のステージへ</button>
+            <button id="btn-modal-secondary" class="pixel-btn btn-cream" type="button">もういちど遊ぶ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ステージ選択モーダル -->
+      <div id="stage-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card pixel-box stage-modal-card">
+          <h2 class="modal-title">ステージをえらぶ</h2>
+          <div id="stage-list" class="stage-list"></div>
+          <button id="btn-stage-close" class="pixel-btn btn-cream" type="button">とじる</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 最下部お助けアイテムバー（セーフエリア対応） -->
+    <footer id="item-bar">
+      <button id="item-clear" class="item-btn pixel-btn" type="button">
+        <span class="item-icon">🧹</span>
+        <span class="item-name">お片付け</span>
+        <span id="count-clear" class="item-count">2</span>
+      </button>
+      <button id="item-shuffle" class="item-btn pixel-btn" type="button">
+        <span class="item-icon">🔀</span>
+        <span class="item-name">シャッフル</span>
+        <span id="count-shuffle" class="item-count">2</span>
+      </button>
+      <button id="item-magnet" class="item-btn pixel-btn" type="button">
+        <span class="item-icon">⚡</span>
+        <span class="item-name">即配膳</span>
+        <span id="count-magnet" class="item-count">1</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ビルド不要でそのままブラウザで開けるように順番に読み込みます -->
+  <script src="src/pixelArt.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/stages.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
